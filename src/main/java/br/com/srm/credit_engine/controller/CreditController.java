@@ -1,0 +1,25 @@
+package br.com.srm.credit_engine.controller;
+
+import br.com.srm.credit_engine.dto.CreateCreditRequest;
+import br.com.srm.credit_engine.entity.Credit;
+import br.com.srm.credit_engine.service.CreditService;
+import jakarta.validation.Valid;
+import org.springframework.http.HttpStatus;
+import org.springframework.web.bind.annotation.*;
+
+@RestController
+@RequestMapping("/credits")
+public class CreditController {
+
+    private final CreditService creditService;
+
+    public CreditController(CreditService creditService) {
+        this.creditService = creditService;
+    }
+
+    @PostMapping
+    @ResponseStatus(HttpStatus.CREATED)
+    public Credit create(@Valid @RequestBody CreateCreditRequest request) {
+        return creditService.create(request);
+    }
+}

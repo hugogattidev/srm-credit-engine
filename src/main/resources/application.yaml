@@ -1,0 +1,24 @@
+spring:
+  application:
+    name: credit-engine
+
+  datasource:
+    url: jdbc:postgresql://localhost:5432/credit_engine
+    username: postgres
+    password: 1234
+    driver-class-name: org.postgresql.Driver
+
+  jpa:
+    hibernate:
+      ddl-auto: validate
+    show-sql: true
+    open-in-view: false
+    properties:
+      hibernate:
+        format_sql: true
+
+  flyway:
+    enabled: true
+
+server:
+  port: 8080
