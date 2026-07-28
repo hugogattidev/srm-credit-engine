@@ -1,7 +1,7 @@
 package br.com.srm.credit_engine.controller;
 
 import br.com.srm.credit_engine.dto.CreateCreditRequest;
-import br.com.srm.credit_engine.entity.Credit;
+import br.com.srm.credit_engine.dto.CreateCreditResponse;
 import br.com.srm.credit_engine.service.CreditService;
 import jakarta.validation.Valid;
 import org.springframework.http.HttpStatus;
@@ -19,7 +19,9 @@ public class CreditController {
 
     @PostMapping
     @ResponseStatus(HttpStatus.CREATED)
-    public Credit create(@Valid @RequestBody CreateCreditRequest request) {
+    public CreateCreditResponse create(
+            @Valid @RequestBody CreateCreditRequest request) {
+
         return creditService.create(request);
     }
 }

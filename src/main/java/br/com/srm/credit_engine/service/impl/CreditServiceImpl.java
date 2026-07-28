@@ -1,54 +1,40 @@
 package br.com.srm.credit_engine.service.impl;
 
 import br.com.srm.credit_engine.dto.CreateCreditRequest;
+import br.com.srm.credit_engine.dto.CreateCreditResponse;
 import br.com.srm.credit_engine.entity.Credit;
+import br.com.srm.credit_engine.mapper.CreditMapper;
 import br.com.srm.credit_engine.repository.CreditRepository;
 import br.com.srm.credit_engine.service.CreditService;
+import br.com.srm.credit_engine.service.validation.CreditBusinessValidator;
 import org.springframework.stereotype.Service;
-
-import java.math.BigDecimal;
-import java.math.RoundingMode;
-import java.time.LocalDateTime;
-import java.util.UUID;
 
 @Service
 public class CreditServiceImpl implements CreditService {
 
     private final CreditRepository repository;
+    private final CreditMapper mapper;
+    private final CreditBusinessValidator validator;
 
-    public CreditServiceImpl(CreditRepository repository) {
+    public CreditServiceImpl(
+            CreditRepository repository,
+            CreditMapper mapper,
+            CreditBusinessValidator validator) {
+
         this.repository = repository;
+        this.mapper = mapper;
+        this.validator = validator;
     }
 
     @Override
-    public Credit create(CreateCreditRequest request) {
+    public CreateCreditResponse create(CreateCreditRequest request) {
 
-        Credit credit = new Credit();
+        validator.validate(request);
 
-        credit.setId(UUID.randomUUID());
-        credit.setCustomerName(request.customerName());
-        credit.setCustomerDocument(request.customerDocument());
-        credit.setCreditValue(request.creditValue());
-        credit.setNumberOfInstallments(request.numberOfInstallments());
-        credit.setInterestRate(request.interestRate());
+        Credit credit = mapper.toEntity(request);
 
-        credit.setInstallmentValue(
-                calculateInstallmentValue(
-                        request.creditValue(),
-                        request.numberOfInstallments()
-                )
-        );
+        Credit savedCredit = repository.save(credit);
 
-        credit.setCreatedAt(LocalDateTime.now());
-
-        return repository.save(credit);
-    }
-
-    private BigDecimal calculateInstallmentValue(BigDecimal creditValue, Integer installments) {
-        return creditValue.divide(
-                BigDecimal.valueOf(installments),
-                2,
-                RoundingMode.HALF_UP
-        );
+        return mapper.toResponse(savedCredit);
     }
 }
