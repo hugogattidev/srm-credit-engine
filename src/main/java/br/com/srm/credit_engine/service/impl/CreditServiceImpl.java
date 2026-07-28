@@ -3,11 +3,13 @@ package br.com.srm.credit_engine.service.impl;
 import br.com.srm.credit_engine.dto.CreateCreditRequest;
 import br.com.srm.credit_engine.dto.CreateCreditResponse;
 import br.com.srm.credit_engine.entity.Credit;
+import br.com.srm.credit_engine.exception.ResourceNotFoundException;
 import br.com.srm.credit_engine.mapper.CreditMapper;
 import br.com.srm.credit_engine.repository.CreditRepository;
 import br.com.srm.credit_engine.service.CreditService;
 import br.com.srm.credit_engine.service.validation.CreditBusinessValidator;
 import org.springframework.stereotype.Service;
+import java.util.UUID;
 
 @Service
 public class CreditServiceImpl implements CreditService {
@@ -36,5 +38,16 @@ public class CreditServiceImpl implements CreditService {
         Credit savedCredit = repository.save(credit);
 
         return mapper.toResponse(savedCredit);
+    }
+
+    @Override
+    public CreateCreditResponse findById(UUID id) {
+
+        Credit credit = repository.findById(id)
+                .orElseThrow(() ->
+                        new ResourceNotFoundException(
+                                "Credit not found with id: " + id));
+
+        return mapper.toResponse(credit);
     }
 }

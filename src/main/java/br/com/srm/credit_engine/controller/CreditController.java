@@ -6,6 +6,7 @@ import br.com.srm.credit_engine.service.CreditService;
 import jakarta.validation.Valid;
 import org.springframework.http.HttpStatus;
 import org.springframework.web.bind.annotation.*;
+import java.util.UUID;
 
 @RestController
 @RequestMapping("/credits")
@@ -23,5 +24,12 @@ public class CreditController {
             @Valid @RequestBody CreateCreditRequest request) {
 
         return creditService.create(request);
+    }
+
+    @GetMapping("/{id}")
+    public CreateCreditResponse findById(
+            @PathVariable UUID id) {
+
+        return creditService.findById(id);
     }
 }
