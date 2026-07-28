@@ -9,6 +9,8 @@ import br.com.srm.credit_engine.repository.CreditRepository;
 import br.com.srm.credit_engine.service.CreditService;
 import br.com.srm.credit_engine.service.validation.CreditBusinessValidator;
 import org.springframework.stereotype.Service;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.Pageable;
 import java.util.UUID;
 
 @Service
@@ -49,5 +51,12 @@ public class CreditServiceImpl implements CreditService {
                                 "Credit not found with id: " + id));
 
         return mapper.toResponse(credit);
+    }
+
+    @Override
+    public Page<CreateCreditResponse> findAll(Pageable pageable) {
+
+        return repository.findAll(pageable)
+                .map(mapper::toResponse);
     }
 }
